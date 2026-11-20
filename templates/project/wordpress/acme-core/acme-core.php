@@ -77,6 +77,7 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 		'options',
 		'forms',
 		'menus',
+		'sync',
 		'cli',
 	);
 	foreach ( $acme_import_steps as $acme_import_step ) {

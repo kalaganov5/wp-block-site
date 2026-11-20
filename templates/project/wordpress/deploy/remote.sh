@@ -14,6 +14,7 @@
 #   [SITE_ENV=test]       test — сайт закрыт от поисковиков; production — открыт; local — локальный Docker
 #   [NOINDEX=0]           1 — закрыть и боевой сайт (пока он проверяется до переключения домена)
 #   [FORCE_IMPORT=0]      1 — перезаписать импортированный контент (wp acme import --force)
+#   [UPDATE_CONTENT]      ключи через запятую: переписать текст этих записей из content.json (--update)
 #   [PHP_BIN]             путь к PHP (минимальная версия — MIN_PHP_ID в lib.sh); если пусто — ищется автоматически
 #   [TG_BOT_TOKEN TG_CHAT_ID]  копии заявок в Telegram
 #   [PAGE_CACHE]          1 — кеш страниц включён (по умолчанию на test и production), 0 — выключен (local)
@@ -49,6 +50,7 @@ CACHE_SKIP_QUERY='/^(?!(utm_[a-z_]+|yclid|ysclid|gclid|gbraid|wbraid|fbclid|mscl
 SITE_ENV="${SITE_ENV:-test}"
 DB_HOST="${DB_HOST:-localhost}"
 FORCE_IMPORT="${FORCE_IMPORT:-0}"
+UPDATE_CONTENT="${UPDATE_CONTENT:-}"
 ROLLBACK="${ROLLBACK:-0}"
 DEPLOY_PATH="${DEPLOY_PATH/#\~/$HOME}"
 SITE_URL="${SITE_URL%/}"
@@ -313,7 +315,13 @@ elif [ "$SITE_ENV" != production ] && [ "$(wp option get acme_content_version 2>
 	say "Импорт контента заново: новая версия контента"
 	wpx acme import --force
 else
-	say "Контент уже импортирован — не трогаю (для перезаписи запустите деплой с force_import)"
+	say "Контент уже импортирован: добавляю только новые записи"
+	# Новая страница или услуга в content.json появляется сама; удалённые владельцем не возвращаются.
+	wpx acme import --new
+	if [ -n "$UPDATE_CONTENT" ]; then
+		say "Переписываю текст записей из content.json: $UPDATE_CONTENT"
+		wpx acme import --update="$UPDATE_CONTENT"
+	fi
 fi
 
 # Команды «создай, чего нет»: правки в админке не трогаются.

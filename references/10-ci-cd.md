@@ -137,7 +137,8 @@ Job **e2e** (после check, матрица PHP 8.3 и 8.4, MySQL 8.4): арх
 ### deploy.yml и deploy.sh
 
 - Триггеры: push в `main` (пути `wordpress/**`, `.github/**`) → тестовый; `workflow_dispatch`: `target:
-  test|production`, галочки `force_import`, `skip_check`, `rollback` (при откате CI пропускается).
+  test|production`, галочки `force_import`, `skip_check`, `rollback` (при откате CI пропускается), поле
+  `update_content` — ключи записей, текст которых переписать из `content.json` (глава 5).
 - `jobs.ci: uses: ./.github/workflows/ci.yml` → `deploy: needs: ci` — **деплой только после зелёного CI**.
   Вызванный из деплоя CI получает свою группу `concurrency` по `run_id`, иначе ручной боевой деплой и деплой по
   push отменяли бы CI друг друга.
@@ -154,8 +155,22 @@ Job **e2e** (после check, матрица PHP 8.3 и 8.4, MySQL 8.4): арх
 `bash wordpress/deploy/manual.sh test|production [rollback]` — то же, что Actions, со своего компьютера (например,
 когда не прошла оплата GitHub). Ключи — в `wordpress/deploy/manual-<test|production>.env` (в `.gitignore`), образец —
 `manual.env.example`. Production — только из чистой и актуальной `main` и после ввода `yes`. Перед выкладкой —
-`npm run check`. Переменные: `YES=1`, `SKIP_CHECK=1`, `FORCE_IMPORT=1`, `ACME_ENV_FILE`; `ACME_EXEC` — команда
-вместо ssh (например, `docker compose exec -T wordpress`) для проверки скрипта без сервера.
+`npm run check`. Переменные: `YES=1`, `SKIP_CHECK=1`, `FORCE_IMPORT=1`, `UPDATE_CONTENT=ключ,ключ`, `ACME_ENV_FILE`;
+`ACME_EXEC` — команда вместо ssh (например, `docker compose exec -T wordpress`) для проверки скрипта без сервера.
+
+Опыт с kalaganov5.com (Actions остановились из-за оплаты, сайт выкладывался вручную неделю):
+
+- **Коммиты — в git как обычно**, выкладка — `manual.sh` из актуальной `main`. Так код на сайте и в GitHub не
+  расходится, а когда Actions вернутся, ничего догонять не нужно.
+- **Ключ для `manual.sh`** — отдельный, с алиасом в `~/.ssh/config` (`Host acme_host`, `IdentitiesOnly yes`):
+  в `manual-production.env` — `SSH_HOST`, `SSH_USER`, `SSH_KEY_FILE` из этого алиаса.
+- **На виртуальном хостинге с несколькими сайтами** основной SSH-аккаунт видит папки всех сайтов. Папку сайта
+  найти по `wp-config.php` и `wp option get home`, в `DEPLOY_PATH` — полный путь без `~`. У основного аккаунта
+  свой `HOME`: WP-CLI скачается заново в `~/.local/bin`, копии базы лягут в `~/acme-backups`, а не туда, куда их
+  клал деплой из Actions под пользователем сайта. Это нормально, но при откате базы искать копии в обоих местах.
+- **Выкладка из соседней рабочей копии.** Если в папке проекта работает другая сессия или другая ветка,
+  `git worktree add ../<проект>-deploy main` и запуск оттуда с `ACME_ENV_FILE=../<проект>/wordpress/deploy/manual-production.env`
+  (файл ключей в git не попадает и в новой рабочей копии его нет).
 
 ### Один список страниц
 

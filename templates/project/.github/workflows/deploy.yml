@@ -25,6 +25,10 @@ on:
         description: Перезаписать импортированный контент (content.json) (правки в админке в импортированных записях пропадут)
         type: boolean
         default: false
+      update_content:
+        description: Переписать текст этих записей из content.json (ключи через запятую; правки в админке в них заменятся)
+        type: string
+        default: ""
       skip_check:
         description: Не проверять страницы после выкладки (сайт готовится в папке, на которую домен ещё не смотрит)
         type: boolean
@@ -128,6 +132,7 @@ jobs:
           NOINDEX: ${{ secrets.NOINDEX }}
           SITE_ENV: ${{ inputs.target || 'test' }}
           FORCE_IMPORT: ${{ inputs.force_import && '1' || '0' }}
+          UPDATE_CONTENT: ${{ inputs.update_content }}
           SKIP_CHECK: ${{ inputs.skip_check && '1' || '0' }}
           ROLLBACK: ${{ inputs.rollback && '1' || '0' }}
           # Необязательные переменные окружения (не секреты): Settings → Environments → <окружение> → Variables.

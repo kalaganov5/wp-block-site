@@ -17,6 +17,7 @@
 #     ACME_EXEC                       команда вместо ssh — для проверки без сервера, например
 #                                     «docker compose exec -T wordpress» (см. README, «Проверка деплоя в Docker»)
 #   [ROLLBACK=1]    не выкладывать, а вернуть предыдущую версию темы и плагина
+#   [UPDATE_CONTENT=ключ,ключ]  переписать текст этих записей из content.json (wp acme import --update)
 #   [SKIP_CHECK=1]  не проверять страницы (сайт готовится в папке, на которую домен ещё не смотрит)
 set -euo pipefail
 
@@ -28,7 +29,7 @@ die() { printf '\nОШИБКА: %s\n' "$*" >&2; exit 1; }
 THEME=acme
 PLUGIN=acme-core
 # Переменные, которые получает remote.sh. Файлом с правами 600, а не в командной строке: её видно в списке процессов.
-REMOTE_VARS='DEPLOY_PATH SITE_URL DB_NAME DB_USER DB_PASSWORD DB_HOST ADMIN_USER ADMIN_PASSWORD ADMIN_EMAIL PHP_BIN TG_BOT_TOKEN TG_CHAT_ID SITE_ENV NOINDEX FORCE_IMPORT PAGE_CACHE AUTO_UPDATE_PLUGINS PROBE_URL ROLLBACK'
+REMOTE_VARS='DEPLOY_PATH SITE_URL DB_NAME DB_USER DB_PASSWORD DB_HOST ADMIN_USER ADMIN_PASSWORD ADMIN_EMAIL PHP_BIN TG_BOT_TOKEN TG_CHAT_ID SITE_ENV NOINDEX FORCE_IMPORT UPDATE_CONTENT PAGE_CACHE AUTO_UPDATE_PLUGINS PROBE_URL ROLLBACK'
 
 : "${SITE_URL:?нет SITE_URL}"
 : "${DEPLOY_PATH:?нет DEPLOY_PATH}"
