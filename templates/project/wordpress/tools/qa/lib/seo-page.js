@@ -63,6 +63,9 @@ function headFields(root, headers) {
       title: meta('meta[property="og:title"]'),
       description: meta('meta[property="og:description"]'),
       image: meta('meta[property="og:image"]'),
+      // Размер картинки превью Rank Math пишет в мета-теги — его видно без скачивания файла.
+      imageWidth: meta('meta[property="og:image:width"]'),
+      imageHeight: meta('meta[property="og:image:height"]'),
       url: meta('meta[property="og:url"]'),
       type: meta('meta[property="og:type"]'),
     },
@@ -77,6 +80,10 @@ function headingFields(root) {
     h1: headingTexts('h1'),
     h2: headingTexts('h2').slice(0, 30),
     h3count: root.querySelectorAll('h3').length,
+    // Уровни всех заголовков по порядку в документе: по ним видно пропуск уровня (h2 → h4).
+    headingLevels: root
+      .querySelectorAll('h1, h2, h3, h4, h5, h6')
+      .map((heading) => Number(heading.tagName[1])),
   };
 }
 

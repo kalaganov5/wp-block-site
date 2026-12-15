@@ -8,6 +8,7 @@
  *
  * Отдельно не запускается — подключается из wordpress/tools/qa/seo-gate.js.
  */
+const { isBrokenPreviewImage } = require('./seo-page-checks');
 
 const isNoindex = (page) => /noindex/i.test(`${page.robots || ''} ${page.xRobots || ''}`);
 // Страница HTML с ответом 200 без редиректа: у адреса с редиректом title и canonical принадлежат конечной.
@@ -55,6 +56,12 @@ function contentProblems(page) {
   if (page.h1.length !== 1) problems.push(`H1: ${page.h1.length}, нужен ровно один`);
   if (page.imagesNoAlt.length) problems.push(`картинка без alt: ${page.imagesNoAlt[0]}`);
   if (page.jsonld.includes('INVALID_JSON')) problems.push('JSON-LD не разбирается как JSON');
+  // Ссылка на несуществующий файл, как битая внутренняя ссылка: превью в мессенджерах выйдет пустым.
+  if (isBrokenPreviewImage(page.og)) {
+    problems.push(
+      `og:image не открывается (${page.og.imageStatus} ${page.og.imageType}): ${page.og.image}`,
+    );
+  }
   return problems;
 }
 

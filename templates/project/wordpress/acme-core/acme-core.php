@@ -35,6 +35,7 @@ require __DIR__ . '/inc/leads.php';
 require __DIR__ . '/inc/analytics.php';
 require __DIR__ . '/inc/redirects.php';
 require __DIR__ . '/inc/slugs.php';
+require __DIR__ . '/inc/components.php';
 // SEO: один файл — одна задача; обзор и порядок чтения — в шапке inc/seo/rank-math.php.
 $acme_seo_modules = array(
 	'rank-math',
@@ -64,9 +65,10 @@ unset( $acme_seo_modules, $acme_seo_module );
 require __DIR__ . '/inc/cache.php';
 require __DIR__ . '/inc/security.php';
 
-// Команды WP-CLI (wp acme seo, wp acme import) обычным запросам страниц не нужны.
+// Команды WP-CLI (wp acme seo, wp acme components, wp acme import) обычным запросам страниц не нужны.
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	require __DIR__ . '/inc/seo/cli.php';
+	require __DIR__ . '/inc/components-cli.php';
 	$acme_import_steps = array(
 		'cleanup',
 		'languages',

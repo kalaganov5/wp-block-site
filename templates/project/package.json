@@ -14,6 +14,7 @@
     "lint:php": "php vendor/bin/phpcs -q",
     "test": "node wordpress/tools/check.js tests",
     "build": "node wordpress/tools/build-content.js",
+    "shots": "node wordpress/tools/qa/shots.js",
     "release": "node wordpress/tools/release.js",
     "prepare": "node wordpress/tools/git-hooks.js"
   },

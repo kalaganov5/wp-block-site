@@ -12,6 +12,7 @@
 			"default": ""
 		}
 	},
+	"example": { "attributes": { "title": "Заголовок блока" } },
 	"supports": {
 		"html": false,
 		"customClassName": false,

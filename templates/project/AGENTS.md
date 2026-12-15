@@ -31,7 +31,8 @@ SEO, формы, аналитика, безопасность). Деплой —
 | SEO, JSON-LD, robots, llms.txt | `wordpress/acme-core/inc/seo/` (по файлу на задачу; Rank Math — версиями `ACME_SEO_VERSION`) |
 | Безопасность | `wordpress/acme-core/inc/security.php`, `wordpress/deploy/htaccess-*.conf` |
 | Деплой | `wordpress/deploy/*.sh`, `.github/workflows/*.yml`; страницы для проверки — `wordpress/deploy/pages.txt` |
-| Новый блок темы | `node wordpress/tools/new-block.js <имя> --title="…" --attrs=title,lead,items` |
+| Новый блок темы | `node wordpress/tools/new-block.js <имя> --title="…" --attrs=title,lead,items`; образец данных — `example` в `block.json` |
+| Все блоки на одной странице (только локально) | `/components/` — `wp acme components` (`acme-core/inc/components*.php`) |
 | Перенос чужой вёрстки | правило «чужой паттерн → core-блок или блок темы» (скилл wp-block-site, глава 14) |
 | Принципы, решения, история | `docs/principles.md`, `docs/adr/` (индекс — `README.md`), `CHANGELOG.md`; выпуск — `npm run release` |
 
@@ -101,7 +102,11 @@ docker compose up -d && docker compose logs -f setup                 # лока�
 QA_BASE=http://localhost:8080 node wordpress/tools/qa/crawl.js 360    # обход: ошибки JS, горизонтальная прокрутка
 QA_BASE=http://localhost:8080 QA_USER=admin QA_PASS=admin node wordpress/tools/qa/editor-usability.js
 node wordpress/tools/qa/seo-gate.js http://localhost:8080             # SEO-гейт, как в CI
+npm run shots -- --update && npm run shots                            # скриншоты: эталон до правки, сравнение после
 ```
+
+Правка токенов, `base.css`, `components.css` или общего блока — до неё `npm run shots -- --update`, после —
+`npm run shots`. Каждое изменение в `qa-shots/diff/` объяснить; незадуманное — исправить, задуманное — новый эталон.
 
 Хук `.githooks/pre-commit` (подключается при `npm install`) запускает поиск секретов и `npm run check` сам.
 

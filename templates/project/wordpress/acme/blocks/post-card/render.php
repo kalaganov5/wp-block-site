@@ -32,7 +32,11 @@ $acme_image = acme_image(
 	<?php if ( $acme_categories ) : ?>
 		<span class="acme-card__meta"><?php echo esc_html( $acme_categories[0]->name ); ?></span>
 	<?php endif; ?>
-	<h3><?php echo esc_html( get_the_title( $acme_post_id ) ); ?></h3>
+	<?php
+	// h2, а не h3: в списке записей над карточками только H1 архива, и h3 давал пропуск уровня — оглавление
+	// страницы для скринридера и поисковика ломается. Размер — как у h3 (класс acme-card__title).
+	?>
+	<h2 class="acme-card__title"><?php echo esc_html( get_the_title( $acme_post_id ) ); ?></h2>
 	<p><?php echo esc_html( wp_trim_words( get_the_excerpt( $acme_post_id ), 24 ) ); ?></p>
 	<span class="acme-card__more"><?php acme_e( 'readMore' ); ?></span>
 </a>

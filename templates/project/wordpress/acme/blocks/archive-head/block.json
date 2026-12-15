@@ -9,6 +9,7 @@
 	"attributes": {
 		"mode": { "type": "string", "default": "" }
 	},
+	"example": { "attributes": { "mode": "404" } },
 	"supports": {
 		"html": false,
 		"customClassName": false,

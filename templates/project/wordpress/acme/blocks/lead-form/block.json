@@ -11,6 +11,13 @@
 		"sub": { "type": "string", "default": "" },
 		"formId": { "type": "integer", "default": 0 }
 	},
+	"example": {
+		"attributes": {
+			"title": "Обсудим задачу",
+			"sub": "Ответим в течение рабочего дня.",
+			"formId": 0
+		}
+	},
 	"supports": {
 		"html": false,
 		"customClassName": false,

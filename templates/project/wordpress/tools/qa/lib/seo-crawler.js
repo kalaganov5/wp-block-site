@@ -7,6 +7,7 @@
  */
 const { follow, normalizeUrl, isInternalUrl } = require('./seo-http');
 const { analysePage } = require('./seo-page');
+const { inspectPreviewImages } = require('./seo-preview');
 
 // Файлы, а не страницы: по ссылкам на них не ходим.
 const SKIPPED_EXTENSIONS =
@@ -94,6 +95,7 @@ async function crawlPages(config, sitemapUrls) {
   for (const page of pages) {
     page.inlinks = state.linkedFrom.has(page.url) ? state.linkedFrom.get(page.url).size : 0;
   }
+  await inspectPreviewImages(pages);
   return pages;
 }
 

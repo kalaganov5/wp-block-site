@@ -54,8 +54,14 @@ a {
 	color: var(--link);
 }
 
-a:hover {
-	color: var(--accent-hover);
+/*
+ * Ховер — только на устройствах с указателем: на телефоне :hover «залипает» после касания, и ссылка остаётся
+ * подсвеченной, будто она выбрана. Так же обёрнуты ховеры в блоках и компонентах.
+ */
+@media (hover: hover) {
+	a:hover {
+		color: var(--accent-hover);
+	}
 }
 
 :focus-visible {
@@ -80,12 +86,18 @@ img {
 	border: 0;
 }
 
+/*
+ * Меньше движения по настройке системы. Длительность 0.01ms, а не 0: при нуле браузер не присылает
+ * transitionend и animationend, и скрипты, которые их ждут (меню, аккордеон), зависают в промежуточном состоянии.
+ */
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,
 	*::after {
 		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
 		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
 	}
 }
 

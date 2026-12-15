@@ -57,8 +57,10 @@
 	cursor: pointer;
 }
 
-.acme-icon-btn:hover {
-	background: var(--surface-sunken);
+@media (hover: hover) {
+	.acme-icon-btn:hover {
+		background: var(--surface-sunken);
+	}
 }
 
 .acme-burger {

@@ -30,6 +30,9 @@ wp config set WP_DEBUG true --raw --skip-plugins --skip-themes >/dev/null
 wp config set WP_DEBUG_LOG true --raw --skip-plugins --skip-themes >/dev/null
 wp config set WP_DEBUG_DISPLAY false --raw --skip-plugins --skip-themes >/dev/null
 
+# Только локально: страница /components/ — все блоки темы в состояниях и core-блоки (wp acme components).
+wp acme components
+
 # Файлы, которые создал скрипт, должны быть доступны Apache (папки темы и плагина из репозитория не трогаем).
 find /var/www/html -path /var/www/html/wp-content/themes/acme -prune -o -path /var/www/html/wp-content/plugins/acme-core -prune \
 	-o ! -user www-data -exec chown www-data:www-data {} +

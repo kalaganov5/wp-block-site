@@ -8,5 +8,7 @@
 # Отчёты локальных проверок.
 /seo-report/
 /seo-gate-report/
+# Снимки визуального сравнения (wordpress/tools/qa/shots.js): у каждого разработчика свой эталон.
+/qa-shots/
 node_modules/
 /vendor/

@@ -35,8 +35,15 @@
 	box-shadow: var(--shadow-card);
 }
 
-.acme-card:hover {
-	border-color: var(--line-strong);
+@media (hover: hover) {
+	.acme-card:hover {
+		border-color: var(--line-strong);
+	}
+}
+
+/* Заголовок карточки списка: уровень h2 по структуре страницы, а размер — как у h3. */
+.acme-card__title {
+	font-size: 19px;
 }
 
 .acme-card__more {

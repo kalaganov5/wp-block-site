@@ -28,7 +28,7 @@ on:
       update_content:
         description: Переписать текст этих записей из content.json (ключи через запятую; правки в админке в них заменятся)
         type: string
-        default: ""
+        default: ''
       skip_check:
         description: Не проверять страницы после выкладки (сайт готовится в папке, на которую домен ещё не смотрит)
         type: boolean

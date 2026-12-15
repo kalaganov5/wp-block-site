@@ -4,6 +4,7 @@ wordpress/acme-core/content/
 wordpress/acme/templates/
 wordpress/acme/parts/
 wordpress/acme/patterns/
+wordpress/acme-core/inc/components-core.html
 # PHP форматирует phpcbf (npm run format), документы — человек.
 *.php
 *.md
@@ -13,4 +14,5 @@ vendor/
 package-lock.json
 composer.lock
 seo-report/
+qa-shots/
 local-data/

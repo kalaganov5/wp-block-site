@@ -29,6 +29,19 @@
 			"default": false
 		}
 	},
+	"example": {
+		"attributes": {
+			"title": "Тарифы",
+			"lead": "Цена зависит от объёма работ.",
+			"note": "Цены без НДС.",
+			"items": [
+				{ "title": "Старт", "text": "Одностраничный сайт", "url": "#" },
+				{ "title": "Бизнес", "text": "Сайт услуг с блогом", "url": "#" },
+				{ "title": "Магазин", "text": "Каталог и заявки", "url": "" }
+			],
+			"showNote": true
+		}
+	},
 	"supports": {
 		"html": false,
 		"customClassName": false,

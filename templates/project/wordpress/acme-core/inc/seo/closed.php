@@ -10,12 +10,13 @@ add_filter( 'rank_math/frontend/robots', 'acme_seo_robots' );
 add_filter( 'rank_math/sitemap/entry', 'acme_seo_sitemap_entry', 10, 3 );
 
 /**
- * Закрыта ли запись от поисковиков: непереведённая копия (текст пока на основном языке).
+ * Закрыта ли запись от поисковиков: непереведённая копия (текст пока на основном языке) или служебная
+ * страница компонентов (inc/components.php).
  * Новая причина закрыть страницу добавляется здесь — robots, карта сайта и llms.txt подхватят её сами.
  */
 function acme_seo_is_closed( $post ) {
 	$post_id = is_object( $post ) ? (int) $post->ID : (int) $post;
-	return $post_id && acme_is_untranslated( $post_id );
+	return $post_id && ( acme_is_untranslated( $post_id ) || acme_is_components_page( $post_id ) );
 }
 
 function acme_seo_is_open( $post ) {

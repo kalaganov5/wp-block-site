@@ -10,6 +10,7 @@ defined( 'ABSPATH' ) || exit;
 
 foreach ( array( 'facebook', 'twitter' ) as $acme_seo_network ) {
 	add_action( "rank_math/opengraph/{$acme_seo_network}/add_additional_images", 'acme_seo_add_site_cover' );
+	add_filter( "rank_math/opengraph/{$acme_seo_network}/image_array", 'acme_seo_og_image_original' );
 }
 unset( $acme_seo_network );
 
@@ -23,6 +24,31 @@ function acme_seo_add_site_cover( $image ) {
 	if ( $cover_id ) {
 		$image->add_image_by_id( $cover_id );
 	}
+}
+
+/**
+ * Картинка превью — исходный JPEG или PNG, а не WebP. Тема пересохраняет загрузки в WebP (acme/inc/images.php),
+ * и Rank Math берёт в og:image файл .webp, а часть мессенджеров и соцсетей WebP в превью не показывает.
+ * Исходный файл WordPress хранит рядом (wp_get_original_image_url); если его нет — картинка остаётся как была.
+ */
+function acme_seo_og_image_original( $attachment ) {
+	$is_modern = is_array( $attachment ) && preg_match( '/\.(webp|avif)$/i', (string) ( $attachment['url'] ?? '' ) );
+	if ( ! $is_modern || empty( $attachment['id'] ) ) {
+		return $attachment;
+	}
+	$original_url  = wp_get_original_image_url( (int) $attachment['id'] );
+	$original_path = wp_get_original_image_path( (int) $attachment['id'] );
+	if ( ! $original_url || ! $original_path || ! preg_match( '/\.(jpe?g|png)$/i', $original_url ) ) {
+		return $attachment;
+	}
+	$size = wp_getimagesize( $original_path );
+	if ( $size ) {
+		$attachment['width']  = $size[0];
+		$attachment['height'] = $size[1];
+		$attachment['type']   = $size['mime'];
+	}
+	$attachment['url'] = $original_url;
+	return $attachment;
 }
 
 /** Загружает обложки, которых ещё нет в медиатеке; возвращает [ язык => ID вложения ]. */

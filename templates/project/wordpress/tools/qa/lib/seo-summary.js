@@ -6,6 +6,7 @@
  * Отдельно не запускается — подключается из wordpress/tools/qa/seo-crawl.js.
  */
 const { normalizeUrl } = require('./seo-http');
+const { pageCheckSections } = require('./seo-page-checks');
 
 const MAX_ITEMS = 60;
 const formatUrl = (page) => page.url;
@@ -239,6 +240,8 @@ function buildSummaryLines(data) {
     ...markupSections(report),
     ...geoSections(report),
     ...technicalSections(report),
+    // Новые разделы — только в конец: порядок старых разделов сравнивают между запусками.
+    ...pageCheckSections(report, section),
   ];
   const legacyOkCount = data.legacy.filter(isLegacyOk).length;
   return [

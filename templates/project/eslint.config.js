@@ -23,6 +23,7 @@ module.exports = [
       'node_modules/',
       'vendor/',
       'seo-report/',
+      'qa-shots/',
       'local-data/',
       'wordpress/acme-core/content/',
     ],

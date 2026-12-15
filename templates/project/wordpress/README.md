@@ -68,6 +68,7 @@ SSH-ключ: `ssh-keygen -t ed25519 -f acme_deploy -N ""`, `.pub` — в `~/.ss
 ## Локальный сайт (Docker)
 
 `docker compose up -d` → http://localhost:8080 (`admin` / `admin`). Первый запуск — 3–5 минут, ход: `docker compose logs -f setup`.
+Все блоки на одной странице — http://localhost:8080/components/ (создаёт `setup.sh`; после правки блока — `docker compose exec wordpress wp acme components`).
 Тема и плагин подключены из репозитория: сохранили файл — обновили страницу. Ошибки PHP — `docker compose exec wordpress tail -f wp-content/debug.log`.
 WP-CLI — `docker compose exec wordpress wp …`. С нуля — `docker compose down -v`. Порт занят — `ACME_PORT=8081 docker compose up -d`.
 Кеш страниц локально выключен (`ACME_PAGE_CACHE=1` — включить). Проверить минимальный PHP — `ACME_PHP=8.3 docker compose up -d --build`.

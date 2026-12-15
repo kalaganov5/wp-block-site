@@ -14,6 +14,34 @@
 		},
 		"moreLabel": { "type": "string", "default": "" }
 	},
+	"example": {
+		"attributes": {
+			"items": [
+				{
+					"title": "Сайт под ключ",
+					"text": "Проектирование, дизайн и запуск за две недели.",
+					"post": 0,
+					"url": "#",
+					"urgent": true
+				},
+				{
+					"title": "Поддержка",
+					"text": "Правки, обновления и резервные копии.",
+					"post": 0,
+					"url": "#",
+					"urgent": false
+				},
+				{
+					"title": "Аудит",
+					"text": "Скорость, SEO и доступность — с отчётом.",
+					"post": 0,
+					"url": "",
+					"urgent": false
+				}
+			],
+			"moreLabel": ""
+		}
+	},
 	"supports": {
 		"html": false,
 		"customClassName": false,

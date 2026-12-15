@@ -122,3 +122,63 @@ test('сайт считается открытым, если главная бе
   assert.equal(isPublicSite([page('/', { robots: 'noindex, nofollow' })], BASE), false);
   assert.equal(isPublicSite([page('/', { xRobots: 'noindex' })], BASE), false);
 });
+
+// Дополнительные проверки страницы (lib/seo-page-checks.js): предупреждения сводки и битая картинка превью.
+const checks = require('../qa/lib/seo-page-checks');
+
+test('пропуск уровня заголовка вниз (h2 → h4) находится, возврат вверх (h4 → h2) — нет', () => {
+  assert.deepEqual(checks.firstHeadingSkip([1, 2, 4]), [2, 4]);
+  assert.equal(checks.firstHeadingSkip([1, 2, 3, 4, 2, 3]), null);
+  assert.equal(checks.firstHeadingSkip(undefined), null);
+});
+
+test('og:image, который отвечает не 200 или не картинкой, блокирует', () => {
+  const og = (imageStatus, imageType) => ({ og: { image: '/c.jpg', imageStatus, imageType } });
+  assert.match(problems([page('/', og(404, 'text/html'))])[0], /og:image не открывается/);
+  assert.match(problems([page('/', og(200, 'text/html'))])[0], /og:image не открывается/);
+  assert.deepEqual(problems([page('/', og(200, 'image/jpeg'))]), []);
+});
+
+test('og:image, который обход не проверял, гейт не останавливает', () => {
+  assert.equal(checks.isBrokenPreviewImage({ image: '/c.jpg' }), false);
+  assert.equal(checks.isBrokenPreviewImage({ image: '' }), false);
+});
+
+test('og:image в WebP или AVIF — предупреждение: мессенджеры могут не показать превью', () => {
+  assert.equal(checks.isModernFormatPreview({ image: '/c.webp', imageType: '' }), true);
+  assert.equal(checks.isModernFormatPreview({ image: '/c', imageType: 'image/avif' }), true);
+  assert.equal(checks.isModernFormatPreview({ image: '/c.jpg', imageType: 'image/jpeg' }), false);
+});
+
+test('размер og:image сверяется с 1200×630, только когда он указан в мета-тегах', () => {
+  assert.equal(checks.hasWrongPreviewSize({ imageWidth: '1200', imageHeight: '630' }), false);
+  assert.equal(checks.hasWrongPreviewSize({ imageWidth: '600', imageHeight: '315' }), true);
+  assert.equal(checks.hasWrongPreviewSize({ imageWidth: '1200', imageHeight: '1200' }), true);
+  assert.equal(checks.hasWrongPreviewSize({ imageWidth: '', imageHeight: '' }), false);
+});
+
+test('twitter:card summary_large_image — только при картинке превью', () => {
+  const card = (twitter, image) => ({ twitter, og: { image } });
+  assert.match(checks.twitterCardProblem(card('summary_large_image', '')), /без og:image/);
+  assert.match(checks.twitterCardProblem(card('summary', '/c.jpg')), /summary/);
+  assert.equal(checks.twitterCardProblem(card('summary_large_image', '/c.jpg')), '');
+  assert.equal(checks.twitterCardProblem(card('', '')), '');
+});
+
+test('предупреждения сводки: пропуск заголовка, нет lang, WebP в превью', () => {
+  const section = (title, items) => `${title} — ${items.length}`;
+  const bad = page('/', {
+    headingLevels: [1, 3],
+    lang: '',
+    twitter: 'summary_large_image',
+    og: { image: '/c.webp', imageWidth: '1200', imageHeight: '630' },
+  });
+  const lines = checks.pageCheckSections({ responding: [bad], indexable: [bad] }, section);
+  assert.deepEqual(lines, [
+    'Пропущен уровень заголовка — 1',
+    'Нет lang у <html> — 1',
+    'og:image в WebP или AVIF — 1',
+    'og:image не 1200×630 — 0',
+    'twitter:card не совпадает с картинкой — 0',
+  ]);
+});
