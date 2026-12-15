@@ -1,0 +1,73 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(git push*)",
+      "Bash(bash wordpress/deploy/manual.sh*)",
+      "Bash(./wordpress/deploy/manual.sh*)",
+      "Bash(gh workflow run*)",
+      "Bash(npm run release*)",
+      "Bash(ssh *)",
+      "Bash(docker compose down -v*)",
+      "PowerShell(git push*)",
+      "PowerShell(bash wordpress/deploy/manual.sh*)",
+      "PowerShell(gh workflow run*)",
+      "PowerShell(npm run release*)",
+      "PowerShell(ssh *)",
+      "PowerShell(docker compose down -v*)"
+    ],
+    "deny": [
+      "Read(./wordpress/deploy/manual-*.env)",
+      "Edit(./wordpress/deploy/manual-*.env)",
+      "Write(./wordpress/deploy/manual-*.env)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/protect.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-file.js\"",
+            "timeout": 120
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-project.js\" baseline",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-project.js\"",
+            "timeout": 300,
+            "statusMessage": "npm run check…"
+          }
+        ]
+      }
+    ]
+  }
+}

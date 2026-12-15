@@ -24,7 +24,11 @@
 
 ```
 .
-├── CLAUDE.md                     правила для ИИ-агента в этом проекте
+├── AGENTS.md                     правила для любого ИИ-агента (Claude Code, Codex, Copilot, Cursor)
+├── CLAUDE.md                     подключает AGENTS.md + что есть только в Claude Code (хуки, субагенты)
+├── .claude/settings.json         команды с подтверждением владельца, закрытые ключи, хуки проверок
+├── .claude/hooks/                protect.js (перед правкой), check-file.js (после), check-project.js (в конце ответа)
+├── .claude/agents/               субагенты reviewer (рецензия) и qa (локальный сайт); только отчёт
 ├── TODO.md                       список дел с владельцем каждого пункта
 ├── docs/glossary.md              словарь: одно понятие — одно английское имя в коде
 ├── CHANGELOG.md                  история версий сайта (Keep a Changelog); версия = тема и плагин (глава 16)

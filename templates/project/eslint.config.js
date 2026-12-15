@@ -40,7 +40,13 @@ module.exports = [
   },
   {
     // Сборщики, QA и настройки: Node.
-    files: ['wordpress/tools/**/*.js', 'wordpress/local/**/*.js', 'project/**/*.js', '*.js'],
+    files: [
+      'wordpress/tools/**/*.js',
+      'wordpress/local/**/*.js',
+      'project/**/*.js',
+      '.claude/hooks/**/*.js',
+      '*.js',
+    ],
     languageOptions: { ecmaVersion: 2023, sourceType: 'commonjs', globals: globals.node },
     rules: readability,
   },
