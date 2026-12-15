@@ -1,17 +1,16 @@
 ---
 name: wp-block-site
 description: >-
-  Методика и каркас сайта на WordPress: блочная тема без сборки (Gutenberg/FSE) + плагин данных,
-  удобный редактор, читаемый код с линтерами и пределами размера, SEO с первого дня (Rank Math кодом,
-  JSON-LD, llms.txt, SEO-гейт в CI), безопасность, деплой по SSH через GitHub Actions с откатом, история
-  решений (ADR) и версий (CHANGELOG, выпуски), набор агента (AGENTS.md, хуки проверок и субагенты Claude Code).
-  Используй, когда нужно: сделать сайт на WordPress по макету или прототипу; перенести старый сайт на
-  новую тему с 301; настроить CI/CD на виртуальный хостинг; сделать блоки, которые удобно править в
-  редакторе; настроить SEO/GEO, скорость, Polylang, Contact Form 7 + Telegram, аналитику с согласием
-  на cookie; провести аудит такого сайта; навести порядок в коде темы или плагина; вести решения, CHANGELOG
-  и версии сайта; настроить хуки и субагентов Claude Code в проекте. Triggers: блочная
-  тема, block theme, FSE, Gutenberg, theme.json, block.json, render.php, сайт на WordPress, деплой
-  WordPress, wp-cli импорт, перенос сайта, Rank Math, ADR, CHANGELOG, AGENTS.md, хуки Claude Code, макет Pixso, сравнение скриншотов, kalaganov5.
+  Методика и каркас сайта на WordPress: блочная тема без сборки (Gutenberg/FSE) + плагин данных, удобный
+  редактор, читаемый код с линтерами, SEO с первого дня (Rank Math кодом, JSON-LD, llms.txt, SEO-гейт в CI),
+  безопасность, деплой по SSH через GitHub Actions с откатом, ADR и CHANGELOG, набор агента Claude Code (хуки,
+  субагенты, сценарии). Используй, когда нужно: сделать сайт на WordPress по макету (Pixso, Figma) или
+  прототипу; перенести старый сайт с 301; настроить CI/CD на хостинг; сделать удобные в редакторе блоки;
+  настроить SEO/GEO, скорость, доступность, Polylang, CF7 + Telegram, аналитику с согласием на cookie; провести
+  аудит такого сайта; навести порядок в теме или плагине; вести решения и версии сайта. Triggers: блочная тема,
+  block theme, FSE, Gutenberg, theme.json, block.json, render.php, сайт на WordPress, деплой WordPress, wp-cli
+  импорт, перенос сайта, Rank Math, ADR, CHANGELOG, AGENTS.md, хуки Claude Code, макет Pixso, сравнение
+  скриншотов, kalaganov5.
 ---
 
 # Сайт на WordPress: блочная тема + плагин данных + автоматизация
