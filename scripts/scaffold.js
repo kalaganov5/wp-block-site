@@ -34,8 +34,11 @@ const DEST = path.resolve(dest);
 if (fs.existsSync(DEST) && fs.readdirSync(DEST).length && !opt.force) fail(`папка ${DEST} не пуста (--force — писать поверх)`);
 
 const cap = slug[0].toUpperCase() + slug.slice(1);
+// Дата развёртывания — в ADR-0001 (docs/adr/0001-site-scaffold.md): с неё начинается история решений проекта.
+const today = new Date().toISOString().slice(0, 10);
 // Порядок важен: сначала длинные и составные заглушки, потом само имя.
 const swap = (s) => s
+  .split('{{scaffold-date}}').join(today)
   .split('Acme Site').join(String(opt.name))
   .split('acme.example').join(domain)
   .split('ACME').join(slug.toUpperCase())

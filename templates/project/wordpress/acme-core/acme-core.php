@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Acme Site — данные сайта
  * Description: Типы записей и поля, настройки сайта, заявки, SEO, аналитика, редиректы, импорт. Нужна тема acme.
- * Version: 1.0.0
+ * Version: 0.1.0
  * Requires at least: 7.0
  * Requires PHP: 8.3
  * Author: Acme
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ACME_CORE_VERSION', '1.0.0' );
+define( 'ACME_CORE_VERSION', '0.1.0' );
 define( 'ACME_CORE_DIR', __DIR__ );
 define( 'ACME_CORE_URL', plugin_dir_url( __FILE__ ) );
 define( 'ACME_PERMALINKS', '/blog/%postname%/' ); // статьи — /blog/<slug>/, страницы и услуги — без префикса

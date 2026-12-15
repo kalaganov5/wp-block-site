@@ -7,7 +7,8 @@
 - [ ] GitHub → Settings → Environments → `test`: секреты из `wordpress/README.md`, раздел «Деплой»
 - [ ] Actions → Деплой → Run workflow → `test`; проверить сайт
 - [ ] Настройки → Acme Site: контакты, Telegram-бот, ID GTM
-- [ ] Окружение `production`, свой SSH-ключ; деплой `production` из `main`
+- [ ] Окружение `production`, свой SSH-ключ
+- [ ] Выпуск `npm run release -- 1.0.0` (Claude, по просьбе), затем деплой `production` из `main`
 - [ ] Карта сайта `/sitemap_index.xml` в Яндекс Вебмастер и Google Search Console
 - [ ] Actions → SEO-аудит после запуска
 

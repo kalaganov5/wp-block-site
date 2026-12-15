@@ -16,6 +16,7 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const { checkBudget } = require('./lib/budget');
+const { checkVersions } = require('./lib/versions');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const THEME = 'wordpress/acme';
@@ -184,12 +185,8 @@ function checkPhpTests() {
 }
 
 function checkTests() {
-  const jsOutcome = checkJsTests();
-  const phpOutcome = checkPhpTests();
-  if (jsOutcome === false || phpOutcome === false) {
-    return false;
-  }
-  return phpOutcome;
+  const outcomes = [checkJsTests(), checkPhpTests()];
+  return outcomes.includes(false) ? false : outcomes[1];
 }
 
 function checkShell() {
@@ -219,6 +216,7 @@ const CHECKS = {
   phpcs: ['PHP: безопасность, оформление, пределы размера (PHPCS)', checkPhpcs],
   boundary: ['Тема вызывает только публичные функции плагина', checkBoundary],
   budget: ['Тема: размер общей статики, без чужих серверов', checkThemeBudget],
+  versions: ['Версия темы и плагина = последний выпуск в CHANGELOG.md', () => checkVersions(ROOT)],
   tests: ['Тесты бизнес-правил', checkTests],
   shell: ['Скрипты деплоя (shellcheck)', checkShell],
 };

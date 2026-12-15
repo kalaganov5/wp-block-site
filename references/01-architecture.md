@@ -27,7 +27,9 @@
 ├── CLAUDE.md                     правила для ИИ-агента в этом проекте
 ├── TODO.md                       список дел с владельцем каждого пункта
 ├── docs/glossary.md              словарь: одно понятие — одно английское имя в коде
-├── docs/decisions.md             принятые решения: почему так и что отвергнуто
+├── CHANGELOG.md                  история версий сайта (Keep a Changelog); версия = тема и плагин (глава 16)
+├── docs/principles.md            принципы разработки проекта
+├── docs/adr/                     решения: README.md (индекс), 0000-template.md, 0001-site-scaffold.md
 ├── package.json, composer.json   инструменты разработки (линтеры, Playwright) — на сервер не попадают
 ├── phpcs.xml.dist                PHPCS: безопасность, оформление WordPress, пределы размера, совместимость PHP
 ├── eslint.config.js, .prettierrc.json, .stylelintrc.json   правила JS, оформления и CSS
@@ -108,7 +110,8 @@
         ├── check.js              npm run check — все проверки одной командой
         ├── build-content.js      прототип → content.json (+ строки интерфейса); проверяет SEO-поля
         ├── new-block.js          генератор блока темы: block.json + render.php + style.css
-        ├── lib/                  blocks.js (разметка Gutenberg), seo-rules.js, budget.js, php-files.js
+        ├── release.js            npm run release — выпуск версии: CHANGELOG.md + версия темы и плагина
+        ├── lib/                  blocks.js (разметка Gutenberg), seo-rules.js, budget.js, php-files.js, versions.js
         ├── tests/                тесты правил: *.test.php (run.php + заглушки WordPress), *.test.js (node --test)
         ├── scan-secrets.sh, git-hooks.js   поиск секретов (gitleaks), подключение хуков
         └── qa/                   crawl.js, interact.js, editor-validity.js, editor-usability.js, seo-crawl.js,
